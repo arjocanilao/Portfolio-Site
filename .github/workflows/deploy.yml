@@ -1,0 +1,31 @@
+name: Deploy site
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - "site/**"
+            - ".github/workflows/deploy.yml"
+
+permissions:
+    id-token: write
+    contents: read
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Get the code
+              uses: actions/checkout@v7
+
+            - name: Sign in to AWS
+              uses: aws-actions/configure-aws-credentials@v6
+              with:
+                  role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+                  aws-region: us-east-1
+
+            - name: Upload the site
+              run: aws s3 sync site/ s3://arjo-portfolio-site-1228 --delete
+
+            - name: Clear the CloudFront cache
+              run: aws cloudfront create-invalidation --distribution-id ${{ vars.DISTRIBUTION_ID }} --paths "/*"
