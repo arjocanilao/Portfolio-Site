@@ -1,5 +1,171 @@
 <!DOCTYPE html>
-<html>
-    <head><title>Arjo Canilao</title></head>
-    <body><h1>Deployed by GitHub Actions!</h1></body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Arjo Canilao</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arjo Canilao: Blender artist turned cloud engineer. AWS Certified Solutions Architect building with Terraform.">
+  <meta property="og:title" content="Arjo Canilao">
+  <meta property="og:description" content="Blender artist turned cloud engineer.">
+  <meta property="og:image" content="https://arjocanilao.com/images/share.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 8h11l4 5h13v15H2z' fill='%23e39a4a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========== TOP BAR ========== -->
+<header class="bar">
+  <a class="name" href="#top">Arjo Canilao</a>
+  <nav aria-label="Main">
+    <a href="#cloud">Cloud</a>
+    <a href="#work">3D</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ========== INTRO ========== -->
+<section class="hero">
+  <img src="images/hero-candle.webp" width="1236" height="1200" alt="Blender render of a lit three-wick candle labeled Winter Cabin">
+  <div class="intro">
+    <h1>Blender artist turned cloud engineer</h1>
+    <p>Hi, I'm Arjo Canilao. I'm an AWS Certified Solutions Architect, and I'm building hands-on projects with Terraform while I look for my first cloud role.</p>
+    <p>You're looking at one of them now: this site runs on AWS and updates itself every time I push to GitHub.</p>
+    <p class="links">
+      <a class="button" href="#cloud">See how it works</a>
+      <a href="https://github.com/arjocanilao">GitHub</a>
+    </p>
+  </div>
+</section>
+
+<!-- ========== CLOUD PROJECTS ========== -->
+<section class="wrap" id="cloud">
+  <div class="head">
+    <p class="label">01 <br>Cloud projects</p>
+    <div>
+      <h2>This website</h2>
+      <p>A static site on AWS, built with Terraform. Visitors come in through CloudFront, and a push to GitHub publishes the update.</p>
+    </div>
+  </div>
+
+  <div class="flow" role="img" aria-label="Two paths that end at a private S3 bucket. A visitor goes through Route 53 and CloudFront. A git push goes through GitHub Actions and an IAM role.">
+    <div class="step"><b>Visitor</b>opens the site</div>
+    <div class="step"><b>Route 53</b>finds the address</div>
+    <div class="step"><b>CloudFront</b>serves it over HTTPS</div>
+    <div class="step push"><b>Git push</b>from my PC</div>
+    <div class="step push"><b>GitHub Actions</b>starts the deploy</div>
+    <div class="step push"><b>IAM role</b>gives temporary access</div>
+    <div class="step end"><b>S3 bucket</b>Private. Only CloudFront can serve what's inside.</div>
+  </div>
+
+  <div class="why">
+    <div>
+      <h3>The bucket is private</h3>
+      <p>Opening a file straight from S3 returns AccessDenied. The bucket policy names my CloudFront distribution and nobody else's.</p>
+    </div>
+    <div>
+      <h3>No AWS keys on GitHub</h3>
+      <p>The deploy signs in with OIDC and gets temporary credentials. Only this repo's main branch can use the role, and it can only update this site.</p>
+    </div>
+    <div>
+      <h3>State is kept off my PC</h3>
+      <p>Terraform's state lives in a separate S3 bucket with versioning and locking, so it's backed up and never ends up in Git.</p>
+    </div>
+  </div>
+
+  <p class="links"><a class="button" href="https://github.com/arjocanilao/Portfolio-Site">View the code</a></p>
+  <p class="next">Next up: a highly available three-tier app, then a locked-down sandbox for untrusted AI workloads.</p>
+
+  <!-- To add a project: copy everything from <div class="head"> to the "View the code" line above, paste it here, and change the text. -->
+</section>
+
+<!-- ========== 3D WORK ========== -->
+<section class="wrap" id="work">
+  <div class="head">
+    <p class="label">02 <br>3D work</p>
+    <div>
+      <h2>Before the cloud, there was Blender</h2>
+      <p>Four personal projects. Pick a folder.</p>
+    </div>
+  </div>
+
+  <div class="files">
+    <div class="tabs" role="tablist" aria-label="3D projects">
+      <button role="tab" id="tab-cabin"    aria-controls="cabin"    class="cabin">Winter Cabin</button>
+      <button role="tab" id="tab-hennessy" aria-controls="hennessy" class="hennessy">Hennessy</button>
+      <button role="tab" id="tab-bose"     aria-controls="bose"     class="bose">Bose</button>
+      <button role="tab" id="tab-blast"    aria-controls="blast"    class="blast">BLAST!</button>
+    </div>
+
+    <article class="folder cabin" role="tabpanel" id="cabin" aria-labelledby="tab-cabin">
+      <img src="images/winter-cabin.webp" width="1600" height="900" alt="Close-up of a lit Winter Cabin candle on a dark wood table">
+      <div>
+        <h3>Winter Cabin</h3>
+        <p>A cinematic candle ad set in a full cabin interior. The hardest part was getting the lighting to feel warm and cozy, and it's also what I'm most proud of.</p>
+        <a href="https://www.behance.net/gallery/243688905/Winter-Cabin">See it on Behance</a>
+      </div>
+    </article>
+
+    <article class="folder hennessy" role="tabpanel" id="hennessy" aria-labelledby="tab-hennessy">
+      <img src="images/hennessy-vsop.webp" width="1600" height="900" alt="Hennessy V.S.O.P bottle beside its red box on a red set" loading="lazy">
+      <div>
+        <h3>Hennessy VSOP</h3>
+        <p>A bottle ad told across three scenes. The countryside was my first outdoor scene at that scale, and the building in the background was a challenge of its own. I'm proudest of the barrel cellar.</p>
+        <a href="https://www.behance.net/gallery/238313589/Hennessy-VSOP">See it on Behance</a>
+        <small>Personal project, not made for the brand</small>
+      </div>
+    </article>
+
+    <article class="folder bose" role="tabpanel" id="bose" aria-labelledby="tab-bose">
+      <img src="images/bose-speaker.webp" width="1600" height="900" alt="Exploded view of a Bose speaker showing its shell, circuit board, drivers and grille" loading="lazy">
+      <div>
+        <h3>Bose speaker</h3>
+        <p>A mock ad that takes the speaker apart piece by piece. The exploded view and the perforated grille took the most attention to detail, and the exploded view is the shot I'm proudest of.</p>
+        <a href="https://www.behance.net/gallery/234343445/Bose-Speaker-Render">See it on Behance</a>
+        <small>Personal project, not made for the brand</small>
+      </div>
+    </article>
+
+    <article class="folder blast" role="tabpanel" id="blast" aria-labelledby="tab-blast">
+      <img src="images/blast.webp" width="1600" height="900" alt="Looking down a graffiti-covered stairwell lit in acid green" loading="lazy">
+      <div>
+        <h3>BLAST!</h3>
+        <p>A music visual that descends a graffiti-covered stairwell. The challenge was making the graffiti look real and continuous, down to the wires running the length of the staircase. I love how the lights and music come together in the final cut.</p>
+        <a href="https://www.behance.net/gallery/248427731/BLAST-3D-Music-Visual">See it on Behance</a>
+        <small>Fan-made music visual</small>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== CERTIFICATIONS ========== -->
+<section class="wrap" id="certs">
+  <div class="head">
+    <p class="label">03 <br>Certifications</p>
+    <ul class="certs">
+      <!-- When you have your Credly links, wrap each <b> in <a href="..."> </a> -->
+      <li><b>AWS Certified Solutions Architect – Associate</b><span>December 2026</span></li>
+      <li><b>AWS Certified Cloud Practitioner</b><span>August 2026</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== CONTACT ========== -->
+<footer class="wrap" id="contact">
+  <h2>I'm looking for my first cloud role in the NJ and NYC area.</h2>
+  <p class="links">
+    <!-- LinkedIn goes first: put your link in, then delete the arrows around the next line
+    <a class="button" href="YOUR-LINKEDIN-LINK">LinkedIn</a>
+    -->
+    <a href="https://github.com/arjocanilao">GitHub</a>
+    <a href="https://www.behance.net/arjocanilao3d">Behance</a>
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
 </html>
